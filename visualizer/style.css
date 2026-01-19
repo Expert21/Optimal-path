@@ -1,0 +1,200 @@
+:root {
+    --bg-color: #0d1117;
+    --card-bg: #161b22;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent: #2f81f7;
+    --accent-glow: rgba(47, 129, 247, 0.4);
+    --cell-empty: #21262d;
+    --cell-border: #30363d;
+    --highlight-current: #e3b341; /* Yellow for current cell */
+    --highlight-compare: #d2a8ff; /* Purple for neighbors being checked */
+    --highlight-path: #2ea043;    /* Green for final path */
+    --font-main: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px; /* Wider for larger grids */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+header {
+    text-align: center;
+    margin-top: 20px;
+}
+
+h1 {
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: -1px;
+    background: linear-gradient(to right, #fff, #8b949e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.accent {
+    background: linear-gradient(to right, var(--accent), #a371f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn {
+    background: var(--card-bg);
+    border: 1px solid var(--cell-border);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    border-color: var(--text-secondary);
+    transform: translateY(-2px);
+}
+
+.btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.btn.primary:hover {
+    background: #3a8cfc;
+}
+
+.status {
+    margin-left: 20px;
+    font-family: monospace;
+    color: var(--text-secondary);
+}
+
+/* Grid Styling */
+.grid-container {
+    display: grid;
+    gap: 4px;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--cell-border);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    /* Grid columns will be set via JS */
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background: var(--cell-empty);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+    position: relative;
+    transition: background-color 0.1s ease, transform 0.1s;
+    user-select: none;
+}
+
+.cell .value {
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    position: absolute;
+    top: 2px;
+    right: 4px;
+}
+
+.cell .cost {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    z-index: 2;
+}
+
+/* Animation States */
+.cell.current {
+    background: var(--highlight-current);
+    transform: scale(1.1);
+    z-index: 10;
+    box-shadow: 0 0 10px var(--highlight-current);
+}
+
+.cell.current .value, .cell.current .cost {
+    color: #000;
+}
+
+.cell.compare {
+    background: var(--highlight-compare);
+    box-shadow: 0 0 5px var(--highlight-compare);
+}
+
+.cell.compare .value, .cell.compare .cost {
+    color: #000;
+}
+
+.cell.path {
+    background: var(--highlight-path);
+    animation: pulse 2s infinite;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.box {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+.box.current { background: var(--highlight-current); }
+.box.compare { background: var(--highlight-compare); }
+.box.path { background: var(--highlight-path); }
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 160, 67, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(46, 160, 67, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 160, 67, 0); }
+}
